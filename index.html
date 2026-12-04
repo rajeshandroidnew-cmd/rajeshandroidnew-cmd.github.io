@@ -22,6 +22,7 @@
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
         <a href="#projects">Projects</a>
+        <a href="#gallery">Gallery</a>
         <a href="#contact">Contact</a>
       </nav>
 
@@ -224,6 +225,61 @@
       </div>
     </section>
 
+    <!-- Photo Gallery Section -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <span class="eyebrow">Gallery</span>
+          <h2>Moments &amp; Travels</h2>
+          <p class="section-note">
+            Click any photo to view it full-screen.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-wide" tabindex="0" role="button" aria-label="View Badrinath Himalayan Ride full-screen">
+            <img src="photo-1.jpg" alt="Badrinath Himalayan Ride with Royal Enfield" loading="lazy" />
+            <figcaption>
+              <strong>Badrinath Himalayan Ride</strong>
+              <span>Snow-capped peaks &amp; open mountain roads</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" tabindex="0" role="button" aria-label="View Dusk Balcony Portrait full-screen">
+            <img src="photo-5.jpg" alt="Dusk balcony portrait overlooking city lights" loading="lazy" />
+            <figcaption>
+              <strong>Evening Skyline</strong>
+              <span>Twilight moments overlooking the city</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" tabindex="0" role="button" aria-label="View Parvati River Valley full-screen">
+            <img src="photo-2.jpg" alt="Outdoor portrait beside the Parvati River in the Himalayas" loading="lazy" />
+            <figcaption>
+              <strong>Parvati River Valley</strong>
+              <span>Himalayan streams &amp; mountain trails</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" tabindex="0" role="button" aria-label="View Masala Chai & Cafe Moment full-screen">
+            <img src="photo-3.jpg" alt="Warm cafe portrait with masala chai and snacks" loading="lazy" />
+            <figcaption>
+              <strong>Chai &amp; Good Vibes</strong>
+              <span>Warm cafe evenings</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item" tabindex="0" role="button" aria-label="View Mussoorie Night Overlook full-screen">
+            <img src="photo-4.jpg" alt="Panoramic night view of glittering valley lights from Mussoorie" loading="lazy" />
+            <figcaption>
+              <strong>Mussoorie Night Overlook</strong>
+              <span>Glittering valley lights from the hills</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section id="contact" class="section section-alt">
       <div class="container">
@@ -231,37 +287,28 @@
           <span class="eyebrow">Contact</span>
           <h2>Let's connect</h2>
           <p>
-            Thanks for visiting my personal website! Direct contact and social
-            links will be added here soon.
+            Thanks for visiting my personal website! Follow or reach out to me on
+            social media below.
           </p>
 
-          <!--
-            When you're ready to add your public email or social links later,
-            uncomment and update the lines below:
-
-          <div class="contact-actions">
-            <a href="mailto:your-public-email@example.com" class="btn btn-primary">
-              Email Me
-            </a>
-            <button
-              type="button"
-              class="btn btn-secondary"
-              id="copyEmailBtn"
-              data-email="your-public-email@example.com"
-            >
-              Copy Email
-            </button>
-          </div>
-
           <div class="social-links" aria-label="Social links">
-            <a href="https://github.com/YOUR_USERNAME" target="_blank" rel="noopener noreferrer" class="social-pill">
-              GitHub
+            <a
+              href="https://www.facebook.com/Rajeshkumarpurooshottam"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+            >
+              Facebook
             </a>
-            <a href="https://www.linkedin.com/in/YOUR_HANDLE" target="_blank" rel="noopener noreferrer" class="social-pill">
-              LinkedIn
+            <a
+              href="https://www.instagram.com/rajeshpurooshottam"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="social-pill"
+            >
+              Instagram (@rajeshpurooshottam)
             </a>
           </div>
-          -->
         </div>
       </div>
     </section>
@@ -273,6 +320,17 @@
       <a href="#top" class="back-top">Back to top &uarr;</a>
     </div>
   </footer>
+
+  <!-- Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Close photo viewer">&times;</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous photo">&#8249;</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next photo">&#8250;</button>
+  </div>
 
   <script src="script.js"></script>
 </body>
