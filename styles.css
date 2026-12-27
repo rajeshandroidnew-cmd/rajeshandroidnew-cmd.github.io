@@ -369,6 +369,65 @@ a {
   margin-bottom: 0;
 }
 
+/* Experience Grid */
+.experience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.experience-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.75rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.experience-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent);
+}
+
+.experience-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.experience-duration {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  padding: 0.25rem 0.7rem;
+  border-radius: 999px;
+  background: var(--bg-alt);
+  border: 1px solid var(--border);
+}
+
+.experience-card h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.2rem;
+}
+
+.experience-sector {
+  margin: 0 0 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.experience-card p:not(.experience-sector) {
+  margin: 0 0 1.25rem;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  flex-grow: 1;
+}
+
 /* Skills & Projects Grids */
 .skills-grid,
 .projects-grid {
@@ -731,6 +790,7 @@ a {
     padding: 3.5rem 0 3rem;
   }
 
+  .experience-grid,
   .skills-grid,
   .projects-grid,
   .gallery-grid {
