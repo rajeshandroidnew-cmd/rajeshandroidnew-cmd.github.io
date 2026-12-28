@@ -126,4 +126,127 @@
       if (e.key === "ArrowRight") showPhoto(currentIndex + 1);
     });
   }
+
+  // Flagship Project Details Modal
+  const projectDetails = {
+    aether: {
+      icon: "icon-aether.png",
+      badge: "Flagship • Windows & Android",
+      title: "Aether Browser",
+      version: "Windows v2.4.5 • Android v2.2.4",
+      summary:
+        "A fast, privacy-focused personal browser built for both Windows 11 and Android, designed around clean workflows, real-time cloud sync, and built-in AI assistance.",
+      features: [
+        "Integrated Ask Gemini AI sidebar for instant page summarization and Q&A without switching tabs.",
+        "Customizable Speed Dial homepage with persistent open-tab previews across restarts.",
+        "Real-time Firebase Cloud Sync across Windows & Android (bookmarks, history, speed dials, and muted sites).",
+        "Persistent per-site audio mute (Mute Site) right from the tab menu plus a dedicated Muted Sites manager.",
+        "4-provider authentication (Email, Google, Microsoft, Phone OTP) with 1-tap multi-account switching and Android Credential Manager passkey support.",
+        "Private in-app streaming OTA updater with SHA-256 verification and global pinch-to-zoom."
+      ],
+      tags: ["C# / WPF", "WebView2", "Kotlin Android", "Firebase Cloud Sync", "Gemini AI", "Passkeys", "OTA Updater"]
+    },
+    utm: {
+      icon: "icon-utm.png",
+      badge: "Flagship • Windows 11 & Companion",
+      title: "Ultra Task Manager",
+      version: "Windows v2.4.6 • Phone Companion",
+      summary:
+        "A modern Windows 11 performance monitor and hardware telemetry dashboard offering deeper real-time visibility than the stock Task Manager, complete with floating smart widgets.",
+      features: [
+        "Live multi-core CPU GHz frequency graphs, GPU utilization, RAM/Swap breakdown, and dedicated Disk activity tab.",
+        "Per-app live network monitor highlighting the Top 3 Wi-Fi bandwidth consumers in real time.",
+        "Smart customizable floating metrics widget (CPU cores, GPU, RAM, Battery/Power) plus compact taskbar overlay.",
+        "Phone Companion charging bubble displaying live Android battery percentage and power status right on Windows.",
+        "Sortable process tables, smooth sparkline charts, pinch-to-zoom scaling, and silent in-app OTA updates."
+      ],
+      tags: ["C# / WPF", ".NET", "Windows 11", "CPU / GPU / Disk Telemetry", "Floating Widgets", "Phone Companion", "OTA Updater"]
+    }
+  };
+
+  const projectModal = document.getElementById("projectModal");
+  const modalIcon = document.getElementById("projectModalIcon");
+  const modalBadge = document.getElementById("projectModalBadge");
+  const modalTitle = document.getElementById("projectModalTitle");
+  const modalVersion = document.getElementById("projectModalVersion");
+  const modalSummary = document.getElementById("projectModalSummary");
+  const modalFeatures = document.getElementById("projectModalFeatures");
+  const modalTags = document.getElementById("projectModalTags");
+  const modalClose = document.getElementById("projectModalClose");
+  const modalDone = document.getElementById("projectModalDone");
+  const modalContact = document.getElementById("projectModalContact");
+
+  function openProjectModal(key) {
+    const info = projectDetails[key];
+    if (!info || !projectModal) return;
+    modalIcon.src = info.icon;
+    modalIcon.alt = `${info.title} icon`;
+    modalBadge.textContent = info.badge;
+    modalTitle.textContent = info.title;
+    modalVersion.textContent = info.version;
+    modalSummary.textContent = info.summary;
+    modalFeatures.innerHTML = info.features.map((f) => `<li>${f}</li>`).join("");
+    modalTags.innerHTML = info.tags.map((t) => `<span class="tag">${t}</span>`).join("");
+    projectModal.classList.add("open");
+    projectModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeProjectModal() {
+    if (!projectModal) return;
+    projectModal.classList.remove("open");
+    projectModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  document.querySelectorAll("[data-project-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => openProjectModal(btn.getAttribute("data-project-modal")));
+  });
+  modalClose?.addEventListener("click", closeProjectModal);
+  modalDone?.addEventListener("click", closeProjectModal);
+  modalContact?.addEventListener("click", closeProjectModal);
+  projectModal?.addEventListener("click", (e) => {
+    if (e.target === projectModal) closeProjectModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (projectModal?.classList.contains("open") && e.key === "Escape") {
+      closeProjectModal();
+    }
+  });
+
+  // Subtle scroll-reveal for cards
+  const revealEls = Array.from(document.querySelectorAll(".reveal"));
+  if (revealEls.length && "IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    revealEls.forEach((el) => el.classList.add("is-hidden"));
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.remove("is-hidden");
+            obs.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    revealEls.forEach((el) => obs.observe(el));
+  }
+
+  // Active nav link highlight on scroll
+  const sections = Array.from(document.querySelectorAll("section[id]"));
+  const navAnchors = Array.from(document.querySelectorAll(".nav-links a[href^='#']"));
+  if (sections.length && navAnchors.length && "IntersectionObserver" in window) {
+    const navObs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute("id");
+            navAnchors.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${id}`));
+          }
+        });
+      },
+      { rootMargin: "-35% 0px -55% 0px" }
+    );
+    sections.forEach((s) => navObs.observe(s));
+  }
 })();

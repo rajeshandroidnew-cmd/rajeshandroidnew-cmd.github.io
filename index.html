@@ -86,12 +86,16 @@
           <p class="card-subtitle">Associate Team Leader (BPO) &bull; App Developer</p>
           <div class="quick-stats">
             <div class="stat">
-              <span class="stat-label">Current Role</span>
-              <span class="stat-value">Associate Team Leader (12 Yrs)</span>
+              <span class="stat-label">Leadership</span>
+              <span class="stat-value">12 Yrs (BPO)</span>
             </div>
             <div class="stat">
-              <span class="stat-label">App Development</span>
-              <span class="stat-value">Android &amp; Windows (1 Yr)</span>
+              <span class="stat-label">App Dev</span>
+              <span class="stat-value">Android &amp; Win</span>
+            </div>
+            <div class="stat stat-wide">
+              <span class="stat-label">Flagship Builds</span>
+              <span class="stat-value">Aether Browser &bull; Ultra Task Manager</span>
             </div>
           </div>
         </div>
@@ -180,33 +184,39 @@
           <h2>What I work with</h2>
         </div>
         <div class="skills-grid">
-          <article class="skill-card">
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">📱</div>
             <h3>Android Development</h3>
-            <p>Designing responsive mobile interfaces and practical Android apps.</p>
+            <p>Designing responsive mobile apps with modern UI, passkey auth, live telemetry, and seamless cloud sync.</p>
             <div class="tag-row">
+              <span class="tag">Kotlin</span>
+              <span class="tag">Jetpack Compose</span>
               <span class="tag">Android</span>
-              <span class="tag">Mobile UI</span>
-              <span class="tag">App Testing</span>
+              <span class="tag">Firebase</span>
             </div>
           </article>
 
-          <article class="skill-card">
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">💻</div>
             <h3>Windows Applications</h3>
-            <p>Creating clean desktop utilities and productivity workflows for Windows.</p>
+            <p>Creating native desktop browsers, live hardware monitors, floating smart widgets, and productivity utilities.</p>
             <div class="tag-row">
-              <span class="tag">Windows</span>
-              <span class="tag">Desktop Apps</span>
-              <span class="tag">Automation</span>
+              <span class="tag">C# / WPF</span>
+              <span class="tag">.NET</span>
+              <span class="tag">WebView2</span>
+              <span class="tag">Windows 11</span>
             </div>
           </article>
 
-          <article class="skill-card">
-            <h3>Web &amp; Modern Tools</h3>
-            <p>Building fast, lightweight websites and exploring new developer tools.</p>
+          <article class="skill-card reveal">
+            <div class="skill-icon" aria-hidden="true">🌐</div>
+            <h3>Web &amp; Cloud Tooling</h3>
+            <p>Building fast static web apps, real-time cross-device sync backends, and automated OTA update pipelines.</p>
             <div class="tag-row">
-              <span class="tag">HTML5</span>
-              <span class="tag">CSS3</span>
+              <span class="tag">HTML5 &amp; CSS3</span>
               <span class="tag">JavaScript</span>
+              <span class="tag">Cloud Sync</span>
+              <span class="tag">OTA Delivery</span>
             </div>
           </article>
         </div>
@@ -218,62 +228,108 @@
       <div class="container">
         <div class="section-heading">
           <span class="eyebrow">Featured Work</span>
-          <h2>Selected Projects</h2>
+          <h2>Flagship Builds &amp; Projects</h2>
           <p class="section-note">
-            Sample showcase cards — replace these with your real apps and links anytime.
+            Cross-platform Windows, Android, and Web software built for speed, clean UX, and everyday productivity.
           </p>
         </div>
 
         <div class="projects-grid">
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-badge">Android</span>
+          <!-- Flagship 1: Aether Browser -->
+          <article class="project-card project-featured reveal">
+            <div class="project-header">
+              <img src="icon-aether.png" alt="Aether Browser icon" class="app-icon" width="52" height="52" />
+              <div class="project-badges">
+                <span class="project-badge badge-flagship">Flagship</span>
+                <span class="project-badge">Windows &amp; Android</span>
+              </div>
             </div>
-            <h3>Android Utility App</h3>
+            <h3>Aether Browser</h3>
+            <p class="project-version">Windows v2.4.5 &bull; Android v2.2.4</p>
             <p>
-              A clean, lightweight Android app built for everyday convenience with a
-              simple interface and fast startup.
+              A custom dual-platform web browser engineered for clean speed and privacy —
+              combining an integrated Ask Gemini AI sidebar, customizable Speed Dial,
+              persistent per-site audio mute, native Android passkeys, and real-time
+              Firebase cloud sync across PC and phone.
             </p>
+            <ul class="feature-list">
+              <li>Built-in Ask Gemini AI sidebar &amp; Speed Dial with persistent tab previews</li>
+              <li>Real-time cross-device sync (tabs, bookmarks, history &amp; muted sites)</li>
+              <li>Multi-account 1-tap switching, native passkeys &amp; built-in OTA updates</li>
+            </ul>
             <div class="tag-row">
-              <span class="tag">Android</span>
-              <span class="tag">UI/UX</span>
+              <span class="tag">C# / WebView2</span>
+              <span class="tag">Kotlin Android</span>
+              <span class="tag">Firebase Sync</span>
+              <span class="tag">Gemini AI</span>
             </div>
             <div class="project-links">
-              <a href="#contact" class="text-link">Ask about this project &rarr;</a>
+              <button type="button" class="text-link-btn" data-project-modal="aether">
+                Explore Highlights &rarr;
+              </button>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-badge">Windows</span>
+          <!-- Flagship 2: Ultra Task Manager -->
+          <article class="project-card project-featured reveal">
+            <div class="project-header">
+              <img src="icon-utm.png" alt="Ultra Task Manager icon" class="app-icon" width="52" height="52" />
+              <div class="project-badges">
+                <span class="project-badge badge-flagship">Flagship</span>
+                <span class="project-badge">Windows 11</span>
+              </div>
             </div>
-            <h3>Windows Productivity Tool</h3>
+            <h3>Ultra Task Manager</h3>
+            <p class="project-version">Windows v2.4.6 &bull; Live Phone Companion</p>
             <p>
-              A desktop application for Windows designed to streamline routine tasks
-              with minimal setup and reliable performance.
+              A sleek, high-precision Windows 11 hardware monitor and performance hub —
+              featuring live per-core CPU frequencies, GPU &amp; Disk telemetry, Top Wi-Fi
+              bandwidth apps, customizable floating desktop &amp; taskbar widgets, and a
+              real-time Android phone charging companion bubble.
             </p>
+            <ul class="feature-list">
+              <li>Live CPU Core GHz, GPU, RAM/Swap, Disk activity &amp; Top 3 Wi-Fi apps</li>
+              <li>Smart customizable floating metrics &amp; compact taskbar widgets</li>
+              <li>Phone battery companion bubble, sortable tables &amp; silent OTA updates</li>
+            </ul>
             <div class="tag-row">
-              <span class="tag">Windows</span>
-              <span class="tag">Desktop</span>
+              <span class="tag">C# / WPF</span>
+              <span class="tag">Windows 11</span>
+              <span class="tag">Hardware Telemetry</span>
+              <span class="tag">Smart Widgets</span>
             </div>
             <div class="project-links">
-              <a href="#contact" class="text-link">Ask about this project &rarr;</a>
+              <button type="button" class="text-link-btn" data-project-modal="utm">
+                Explore Highlights &rarr;
+              </button>
             </div>
           </article>
 
-          <article class="project-card">
-            <div class="project-top">
-              <span class="project-badge">Web</span>
+          <!-- Card 3: Personal Portfolio Website -->
+          <article class="project-card reveal">
+            <div class="project-header">
+              <div class="app-icon app-icon-monogram" aria-hidden="true">RKP</div>
+              <div class="project-badges">
+                <span class="project-badge">Web</span>
+              </div>
             </div>
             <h3>Personal Portfolio Website</h3>
+            <p class="project-version">Static HTML &bull; CSS &bull; JS</p>
             <p>
-              This responsive, zero-cost static website built with pure HTML, CSS,
-              and JavaScript, complete with dark and light themes.
+              This responsive, zero-dependency personal portfolio hosted on GitHub Pages —
+              built with pure HTML5, modern CSS glassmorphism, instant dark/light theme
+              switching, accessible keyboard navigation, and a full-screen photo lightbox.
             </p>
+            <ul class="feature-list">
+              <li>Zero-framework, sub-second load speed with dark &amp; light themes</li>
+              <li>Interactive project showcase modals &amp; travel photo lightbox</li>
+              <li>Fully responsive across desktop, tablet, and mobile screens</li>
+            </ul>
             <div class="tag-row">
-              <span class="tag">HTML</span>
-              <span class="tag">CSS</span>
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
               <span class="tag">JavaScript</span>
+              <span class="tag">GitHub Pages</span>
             </div>
             <div class="project-links">
               <a href="#top" class="text-link">You're viewing it now &uarr;</a>
@@ -378,6 +434,29 @@
       <a href="#top" class="back-top">Back to top &uarr;</a>
     </div>
   </footer>
+
+  <!-- Project Details Modal -->
+  <div class="project-modal" id="projectModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="projectModalTitle">
+    <div class="project-modal-panel">
+      <button type="button" class="modal-close-btn" id="projectModalClose" aria-label="Close project details">&times;</button>
+      <div class="modal-header-row">
+        <img id="projectModalIcon" class="app-icon app-icon-lg" src="" alt="" width="60" height="60" />
+        <div>
+          <span class="project-badge badge-flagship" id="projectModalBadge">Flagship</span>
+          <h3 id="projectModalTitle"></h3>
+          <p class="project-version" id="projectModalVersion"></p>
+        </div>
+      </div>
+      <p class="modal-summary" id="projectModalSummary"></p>
+      <div class="modal-section-title">Key Capabilities</div>
+      <ul class="modal-feature-list" id="projectModalFeatures"></ul>
+      <div class="tag-row" id="projectModalTags"></div>
+      <div class="modal-footer-actions">
+        <a href="#contact" class="btn btn-primary" id="projectModalContact">Ask About This Project</a>
+        <button type="button" class="btn btn-secondary" id="projectModalDone">Close</button>
+      </div>
+    </div>
+  </div>
 
   <!-- Lightbox Modal -->
   <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
