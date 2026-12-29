@@ -226,13 +226,25 @@
     <!-- Projects Section -->
     <section id="projects" class="section section-alt">
       <div class="container">
-        <div class="section-heading">
-          <span class="eyebrow">Featured Work</span>
-          <h2>Flagship Builds &amp; Projects</h2>
-          <p class="section-note">
-            Cross-platform Windows, Android, and Web software built for speed, clean UX, and everyday productivity.
-          </p>
+        <div class="section-heading section-heading-row">
+          <div>
+            <span class="eyebrow">Featured Work</span>
+            <h2>Flagship Builds &amp; Projects</h2>
+            <p class="section-note">
+              Cross-platform Windows, Android, and Web software built for speed, clean UX, and everyday productivity. Click <strong>Request Download</strong> on any app to request private access.
+            </p>
+          </div>
+          <button
+            type="button"
+            class="btn btn-secondary btn-sm"
+            id="openStatusLookupBtn"
+          >
+            Check Request Status
+          </button>
         </div>
+
+        <!-- Saved Request Status Banner (auto-populated when visitor has a recent request) -->
+        <div class="request-status-banner" id="savedRequestBanner" hidden></div>
 
         <div class="projects-grid">
           <!-- Flagship 1: Aether Browser -->
@@ -263,7 +275,18 @@
               <span class="tag">Firebase Sync</span>
               <span class="tag">Gemini AI</span>
             </div>
-            <div class="project-links">
+            <div class="project-links project-links-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm request-download-btn"
+                data-app-key="aether"
+                data-app-id="aetherbrowser-windows"
+                data-app-name="Aether Browser"
+                data-app-platform="Windows"
+                data-app-variants="Windows:aetherbrowser-windows|Android:aetherbrowser-android"
+              >
+                Request Download
+              </button>
               <button type="button" class="text-link-btn" data-project-modal="aether">
                 Explore Highlights &rarr;
               </button>
@@ -298,14 +321,69 @@
               <span class="tag">Hardware Telemetry</span>
               <span class="tag">Smart Widgets</span>
             </div>
-            <div class="project-links">
+            <div class="project-links project-links-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm request-download-btn"
+                data-app-key="utm"
+                data-app-id="ultrataskmanager-windows"
+                data-app-name="Ultra Task Manager"
+                data-app-platform="Windows"
+              >
+                Request Download
+              </button>
               <button type="button" class="text-link-btn" data-project-modal="utm">
                 Explore Highlights &rarr;
               </button>
             </div>
           </article>
 
-          <!-- Card 3: Personal Portfolio Website -->
+          <!-- Flagship 3: GlassView -->
+          <article class="project-card project-featured reveal">
+            <div class="project-header">
+              <img src="icon-glassview.png" alt="GlassView Photo Viewer icon" class="app-icon" width="52" height="52" />
+              <div class="project-badges">
+                <span class="project-badge badge-flagship">Flagship</span>
+                <span class="project-badge">Windows 11</span>
+              </div>
+            </div>
+            <h3>GlassView</h3>
+            <p class="project-version">Windows v1.0.10 &bull; Photo Viewer</p>
+            <p>
+              An ultra-fast, minimal Picasa-style transparent photo viewer for Windows —
+              floating directly over your desktop with smoked-glass translucency, GPU-accelerated
+              60&ndash;144Hz zoom &amp; pan, a glowing hover-wave filmstrip, draggable EXIF info
+              card, and universal image &amp; RAW format support.
+            </p>
+            <ul class="feature-list">
+              <li>Silky GPU zoom (5%&ndash;1600%), free drag-to-pan &amp; two-finger swipe filmstrip</li>
+              <li>Decodes JPG, PNG, WebP, HEIC, AVIF, Animated GIF, PSD, SVG &amp; Camera RAW</li>
+              <li>Smart auto-hiding floating dock, draggable EXIF HUD &amp; silent OTA updates</li>
+            </ul>
+            <div class="tag-row">
+              <span class="tag">C# / WPF (.NET 10)</span>
+              <span class="tag">Windows 11</span>
+              <span class="tag">Photo Viewer</span>
+              <span class="tag">RAW &amp; EXIF</span>
+            </div>
+            <div class="project-links project-links-actions">
+              <button
+                type="button"
+                class="btn btn-primary btn-sm request-download-btn"
+                data-app-key="glassview"
+                data-app-id="glassview-windows"
+                data-app-name="GlassView"
+                data-app-platform="Windows"
+              >
+                Request Download
+              </button>
+              <button type="button" class="text-link-btn" data-project-modal="glassview">
+                Explore Highlights &rarr;
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4: Personal Portfolio Website -->
           <article class="project-card reveal">
             <div class="project-header">
               <div class="app-icon app-icon-monogram" aria-hidden="true">RKP</div>
@@ -318,11 +396,12 @@
             <p>
               This responsive, zero-dependency personal portfolio hosted on GitHub Pages —
               built with pure HTML5, modern CSS glassmorphism, instant dark/light theme
-              switching, accessible keyboard navigation, and a full-screen photo lightbox.
+              switching, accessible keyboard navigation, a full-screen photo lightbox, and
+              an approval-gated app download request system.
             </p>
             <ul class="feature-list">
               <li>Zero-framework, sub-second load speed with dark &amp; light themes</li>
-              <li>Interactive project showcase modals &amp; travel photo lightbox</li>
+              <li>Interactive project showcase modals, travel lightbox &amp; approval workflow</li>
               <li>Fully responsive across desktop, tablet, and mobile screens</li>
             </ul>
             <div class="tag-row">
@@ -452,8 +531,134 @@
       <ul class="modal-feature-list" id="projectModalFeatures"></ul>
       <div class="tag-row" id="projectModalTags"></div>
       <div class="modal-footer-actions">
-        <a href="#contact" class="btn btn-primary" id="projectModalContact">Ask About This Project</a>
+        <button type="button" class="btn btn-primary" id="projectModalRequestBtn">Request Download</button>
+        <a href="#contact" class="btn btn-secondary" id="projectModalContact">Ask About This Project</a>
         <button type="button" class="btn btn-secondary" id="projectModalDone">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Download Request & Status Modal -->
+  <div class="modal-backdrop" id="requestModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="requestModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="requestModalClose" aria-label="Close modal">&times;</button>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" id="tabRequestBtn" role="tab" aria-selected="true">
+          Request Download
+        </button>
+        <button type="button" class="modal-tab" id="tabStatusBtn" role="tab" aria-selected="false">
+          Check Status
+        </button>
+      </div>
+
+      <!-- Request Form Panel -->
+      <div id="requestFormPanel">
+        <div class="modal-header">
+          <span class="project-badge" id="modalAppBadge">GlassView &bull; Windows</span>
+          <h3 id="requestModalTitle">Request App Download</h3>
+          <p class="modal-subtitle">
+            Share your details below to request access. Once Rajesh approves your request, your private download link will unlock right here (and by email).
+          </p>
+        </div>
+
+        <form id="downloadRequestForm" novalidate>
+          <input type="hidden" id="reqAppId" name="appId" value="glassview-windows" />
+          <input type="hidden" id="reqAppName" name="appName" value="GlassView" />
+          <input type="hidden" id="reqAppPlatform" name="platform" value="Windows" />
+          <!-- Honeypot anti-spam field -->
+          <div class="hp-field" aria-hidden="true">
+            <label for="reqWebsiteHp">Website</label>
+            <input type="text" id="reqWebsiteHp" name="website_hp" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-field" id="reqVariantWrap" hidden>
+            <label for="reqVariantSelect">Choose Platform <span class="req-star">*</span></label>
+            <select id="reqVariantSelect"></select>
+          </div>
+
+          <div class="form-field">
+            <label for="reqFullName">Full Name <span class="req-star">*</span></label>
+            <input type="text" id="reqFullName" name="fullName" required maxlength="120" placeholder="e.g. Rahul Sharma" autocomplete="name" />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="reqEmail">Email Address <span class="req-star">*</span></label>
+              <input type="email" id="reqEmail" name="email" required maxlength="160" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-field">
+              <label for="reqPhone">Phone Number <span class="req-star">*</span></label>
+              <input type="tel" id="reqPhone" name="phone" required maxlength="30" placeholder="+91 98765 43210" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label for="reqNotes">Short Note <span class="opt-label">(optional)</span></label>
+            <textarea id="reqNotes" name="notes" rows="2" maxlength="500" placeholder="Optional message for Rajesh"></textarea>
+          </div>
+
+          <p class="form-privacy">
+            Your details are used strictly to review and deliver your download request and are never shared publicly.
+          </p>
+
+          <div class="form-alert form-alert-error" id="reqFormError" hidden></div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="reqCancelBtn">Cancel</button>
+            <button type="submit" class="btn btn-primary btn-sm" id="reqSubmitBtn">Submit Request</button>
+          </div>
+        </form>
+
+        <!-- Success Confirmation View -->
+        <div id="reqSuccessView" class="req-result-box" hidden>
+          <div class="result-icon result-icon-success" aria-hidden="true">&#10003;</div>
+          <h4>Download Request Submitted!</h4>
+          <p id="reqSuccessMsg">
+            Your request has been sent to Rajesh for approval. Once approved, your private download link will unlock right here (and by email).
+          </p>
+          <div class="request-id-pill">
+            <span>Request ID:</span>
+            <strong id="reqSuccessId">REQ-...</strong>
+            <button type="button" class="copy-mini-btn" id="copyReqIdBtn">Copy</button>
+          </div>
+          <div class="modal-actions modal-actions-center">
+            <button type="button" class="btn btn-primary btn-sm" id="goToStatusAfterSubmitBtn">Check Approval Status</button>
+            <button type="button" class="btn btn-secondary btn-sm" id="closeAfterSubmitBtn">Done</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Check Request Status Panel -->
+      <div id="requestStatusPanel" hidden>
+        <div class="modal-header">
+          <span class="project-badge">Live Status</span>
+          <h3>Check Download Approval</h3>
+          <p class="modal-subtitle">
+            Enter your Request ID and email address to check approval status and download your app once approved.
+          </p>
+        </div>
+
+        <form id="statusCheckForm" novalidate>
+          <div class="form-row-2">
+            <div class="form-field">
+              <label for="statusReqId">Request ID <span class="req-star">*</span></label>
+              <input type="text" id="statusReqId" required placeholder="REQ-20261229-XXXXXX" />
+            </div>
+            <div class="form-field">
+              <label for="statusEmail">Email Address <span class="req-star">*</span></label>
+              <input type="email" id="statusEmail" required placeholder="you@example.com" />
+            </div>
+          </div>
+
+          <div class="form-alert form-alert-error" id="statusFormError" hidden></div>
+
+          <div class="modal-actions">
+            <button type="submit" class="btn btn-primary btn-sm" id="statusCheckBtn">Check Status</button>
+          </div>
+        </form>
+
+        <div id="statusResultCard" class="status-result-card" hidden></div>
       </div>
     </div>
   </div>
