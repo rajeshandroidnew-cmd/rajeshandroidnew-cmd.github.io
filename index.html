@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="dark light" />
   <title>Rajesh Kumar Purooshottam — Personal Website</title>
   <meta
     name="description"
@@ -95,7 +96,7 @@
             </div>
             <div class="stat stat-wide">
               <span class="stat-label">Flagship Builds</span>
-              <span class="stat-value">Aether Browser &bull; Ultra Task Manager</span>
+              <span class="stat-value">Aether Browser &bull; Ultra Task Manager &bull; GlassView</span>
             </div>
           </div>
         </div>
@@ -348,7 +349,7 @@
               </div>
             </div>
             <h3>GlassView</h3>
-            <p class="project-version">Windows v1.0.10 &bull; Photo Viewer</p>
+            <p class="project-version">Windows v1.0.11 &bull; Photo Viewer</p>
             <p>
               An ultra-fast, minimal Picasa-style transparent photo viewer for Windows —
               floating directly over your desktop with smoked-glass translucency, GPU-accelerated
@@ -501,6 +502,13 @@
             >
               Instagram (@rajeshpurooshottam)
             </a>
+            <button
+              type="button"
+              id="openMessageModalBtn"
+              class="social-pill social-pill-accent"
+            >
+              Message Rajesh
+            </button>
           </div>
         </div>
       </div>
@@ -659,6 +667,111 @@
         </form>
 
         <div id="statusResultCard" class="status-result-card" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Message Rajesh (Phone OTP Verified) Modal -->
+  <div class="modal-backdrop" id="messageModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="messageModalTitle">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="messageModalClose" aria-label="Close message window">&times;</button>
+
+      <div class="modal-header">
+        <span class="project-badge">Direct Message &bull; Phone Verified</span>
+        <h3 id="messageModalTitle">Message Rajesh</h3>
+        <p class="modal-subtitle" id="messageModalSubtitle">
+          Verify your phone number with a quick one-time SMS code to send a direct message to Rajesh.
+        </p>
+      </div>
+
+      <!-- Loading availability state -->
+      <div id="msgLoadingState" class="msg-state-box">
+        <p>Checking messaging availability&hellip;</p>
+      </div>
+
+      <!-- Closed / Disabled Notice (controlled live from API Vault) -->
+      <div id="msgClosedState" class="req-result-box" hidden>
+        <div class="result-icon result-icon-closed" aria-hidden="true">&#128274;</div>
+        <h4 id="msgClosedTitle">Messaging Currently Closed</h4>
+        <p id="msgClosedReason">Messaging is temporarily closed. Please check back later.</p>
+        <div class="modal-actions modal-actions-center">
+          <button type="button" class="btn btn-secondary btn-sm" id="msgClosedDoneBtn">Close</button>
+        </div>
+      </div>
+
+      <!-- Open: 2-Step Verification & Message Form -->
+      <form id="directMessageForm" novalidate hidden>
+        <!-- Honeypot anti-spam field -->
+        <div class="hp-field" aria-hidden="true">
+          <label for="msgWebsiteHp">Website</label>
+          <input type="text" id="msgWebsiteHp" name="website_hp" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <div class="form-field">
+          <label for="msgFullName">Your Full Name <span class="req-star">*</span></label>
+          <input type="text" id="msgFullName" required maxlength="120" placeholder="e.g. Rahul Sharma" autocomplete="name" />
+        </div>
+
+        <!-- Step 1: Phone Verification -->
+        <div class="otp-verify-box" id="msgVerifyBox">
+          <div class="otp-verify-head">
+            <strong>Step 1: Verify Your Phone Number</strong>
+            <span class="otp-step-badge" id="msgVerifyStatusBadge">Required</span>
+          </div>
+          <p class="otp-verify-note">
+            Your phone number is verified via a 6-digit SMS code and will be shared with Rajesh so he can contact you back on this number if needed.
+          </p>
+          <div class="otp-phone-row" id="msgPhoneInputRow">
+            <input type="tel" id="msgPhonePrefill" placeholder="+91 98765 43210" autocomplete="tel" />
+            <button type="button" class="btn btn-primary btn-sm" id="startPhoneOtpBtn">
+              Verify via SMS OTP
+            </button>
+          </div>
+          <div class="verified-phone-banner" id="msgVerifiedBanner" hidden>
+            <span class="verified-check">&#10003;</span>
+            <div class="verified-meta">
+              <strong id="msgVerifiedPhoneText">+91 ...</strong>
+              <span>Verified &bull; Rajesh can contact you back on this number if needed.</span>
+            </div>
+            <button type="button" class="copy-mini-btn" id="changeVerifiedPhoneBtn">Change</button>
+          </div>
+        </div>
+
+        <!-- Step 2: Message Body (unlocked only after phone OTP verification) -->
+        <div class="form-field" id="msgTextareaWrap">
+          <label for="msgBodyText">Your Message <span class="req-star">*</span></label>
+          <textarea
+            id="msgBodyText"
+            rows="4"
+            maxlength="2000"
+            placeholder="Verify your phone number above first to unlock messaging..."
+            disabled
+          ></textarea>
+          <span class="char-hint" id="msgCharHint">Complete Step 1 (SMS OTP verification) to enable sending.</span>
+        </div>
+
+        <div class="form-alert form-alert-error" id="msgFormError" hidden></div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="msgCancelBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary btn-sm" id="msgSubmitBtn" disabled>Send Message</button>
+        </div>
+      </form>
+
+      <!-- Sent Confirmation View -->
+      <div id="msgSuccessView" class="req-result-box" hidden>
+        <div class="result-icon result-icon-success" aria-hidden="true">&#10003;</div>
+        <h4>Message Sent to Rajesh!</h4>
+        <p id="msgSuccessText">
+          Your verified message has been delivered directly to Rajesh. If needed, Rajesh can contact you back on your verified phone number.
+        </p>
+        <div class="request-id-pill">
+          <span>Reference ID:</span>
+          <strong id="msgSuccessId">MSG-...</strong>
+        </div>
+        <div class="modal-actions modal-actions-center">
+          <button type="button" class="btn btn-primary btn-sm" id="msgSuccessDoneBtn">Done</button>
+        </div>
       </div>
     </div>
   </div>

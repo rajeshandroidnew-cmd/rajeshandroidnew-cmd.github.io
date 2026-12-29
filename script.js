@@ -168,7 +168,7 @@
       icon: "icon-glassview.png",
       badge: "Flagship • Windows 11 Photo Viewer",
       title: "GlassView",
-      version: "Windows v1.0.10",
+      version: "Windows v1.0.11",
       appId: "glassview-windows",
       platform: "Windows",
       summary:
@@ -739,4 +739,238 @@
       })
       .catch(() => {});
   }
+
+  // =========================================================================
+  // Message Rajesh (Phone OTP Verified + Live Availability Gate)
+  // =========================================================================
+  const OTP_BRIDGE_URL = "https://countdown-868a9.web.app/message-otp.html";
+  const OTP_BRIDGE_ORIGIN = "https://countdown-868a9.web.app";
+
+  const openMessageModalBtn = document.getElementById("openMessageModalBtn");
+  const messageModal = document.getElementById("messageModal");
+  const messageModalClose = document.getElementById("messageModalClose");
+  const msgLoadingState = document.getElementById("msgLoadingState");
+  const msgClosedState = document.getElementById("msgClosedState");
+  const msgClosedTitle = document.getElementById("msgClosedTitle");
+  const msgClosedReason = document.getElementById("msgClosedReason");
+  const msgClosedDoneBtn = document.getElementById("msgClosedDoneBtn");
+
+  const directMessageForm = document.getElementById("directMessageForm");
+  const msgFullName = document.getElementById("msgFullName");
+  const msgWebsiteHp = document.getElementById("msgWebsiteHp");
+  const msgPhonePrefill = document.getElementById("msgPhonePrefill");
+  const msgPhoneInputRow = document.getElementById("msgPhoneInputRow");
+  const startPhoneOtpBtn = document.getElementById("startPhoneOtpBtn");
+  const msgVerifyStatusBadge = document.getElementById("msgVerifyStatusBadge");
+  const msgVerifiedBanner = document.getElementById("msgVerifiedBanner");
+  const msgVerifiedPhoneText = document.getElementById("msgVerifiedPhoneText");
+  const changeVerifiedPhoneBtn = document.getElementById("changeVerifiedPhoneBtn");
+  const msgBodyText = document.getElementById("msgBodyText");
+  const msgCharHint = document.getElementById("msgCharHint");
+  const msgFormError = document.getElementById("msgFormError");
+  const msgCancelBtn = document.getElementById("msgCancelBtn");
+  const msgSubmitBtn = document.getElementById("msgSubmitBtn");
+
+  const msgSuccessView = document.getElementById("msgSuccessView");
+  const msgSuccessId = document.getElementById("msgSuccessId");
+  const msgSuccessText = document.getElementById("msgSuccessText");
+  const msgSuccessDoneBtn = document.getElementById("msgSuccessDoneBtn");
+
+  let verifiedOtpToken = "";
+  let verifiedOtpPhone = "";
+  let otpPopupRef = null;
+
+  function setPhoneVerifiedState(idToken, phoneNumber) {
+    verifiedOtpToken = idToken || "";
+    verifiedOtpPhone = phoneNumber || "";
+    const isVerified = Boolean(verifiedOtpToken && verifiedOtpPhone);
+
+    if (msgPhoneInputRow) msgPhoneInputRow.hidden = isVerified;
+    if (msgVerifiedBanner) msgVerifiedBanner.hidden = !isVerified;
+    if (msgVerifiedPhoneText) msgVerifiedPhoneText.textContent = verifiedOtpPhone;
+    if (msgVerifyStatusBadge) {
+      msgVerifyStatusBadge.textContent = isVerified ? "Verified" : "Required";
+      msgVerifyStatusBadge.classList.toggle("verified", isVerified);
+    }
+    if (msgBodyText) {
+      msgBodyText.disabled = !isVerified;
+      msgBodyText.placeholder = isVerified
+        ? "Write your message for Rajesh..."
+        : "Verify your phone number above first to unlock messaging...";
+      if (isVerified) msgBodyText.focus();
+    }
+    if (msgCharHint) {
+      msgCharHint.textContent = isVerified
+        ? "Verified! Your phone number will be sent with your message so Rajesh can contact you back if needed."
+        : "Complete Step 1 (SMS OTP verification) to enable sending.";
+    }
+    if (msgSubmitBtn) msgSubmitBtn.disabled = !isVerified;
+  }
+
+  async function openMessageModal() {
+    if (!messageModal) return;
+    if (msgFormError) msgFormError.hidden = true;
+    if (msgSuccessView) msgSuccessView.hidden = true;
+    if (msgClosedState) msgClosedState.hidden = true;
+    if (directMessageForm) directMessageForm.hidden = true;
+    if (msgLoadingState) msgLoadingState.hidden = false;
+
+    messageModal.classList.add("open");
+    messageModal.setAttribute("aria-hidden", "false");
+    document.body.style.overflow = "hidden";
+
+    try {
+      const resp = await fetch(`${REQUEST_API_BASE}/messages/settings`, { cache: "no-store" });
+      const data = await resp.json();
+      if (msgLoadingState) msgLoadingState.hidden = true;
+      if (resp.ok && data.ok && data.isOpen === false) {
+        if (msgClosedTitle) {
+          msgClosedTitle.textContent =
+            data.mode === "closed_today"
+              ? "Messaging Closed for Today"
+              : data.mode === "closed_until"
+              ? "Messaging Temporarily Closed"
+              : "Messaging Currently Unavailable";
+        }
+        if (msgClosedReason) {
+          msgClosedReason.textContent =
+            data.reason || "Messaging is currently closed by Rajesh. Please check back later.";
+        }
+        if (msgClosedState) msgClosedState.hidden = false;
+        return;
+      }
+      if (directMessageForm) directMessageForm.hidden = false;
+      setPhoneVerifiedState(verifiedOtpToken, verifiedOtpPhone);
+    } catch {
+      if (msgLoadingState) msgLoadingState.hidden = true;
+      if (directMessageForm) directMessageForm.hidden = false;
+      setPhoneVerifiedState(verifiedOtpToken, verifiedOtpPhone);
+    }
+  }
+
+  function closeMessageModal() {
+    if (!messageModal) return;
+    messageModal.classList.remove("open");
+    messageModal.setAttribute("aria-hidden", "true");
+    document.body.style.overflow = "";
+  }
+
+  openMessageModalBtn?.addEventListener("click", openMessageModal);
+  messageModalClose?.addEventListener("click", closeMessageModal);
+  msgCancelBtn?.addEventListener("click", closeMessageModal);
+  msgClosedDoneBtn?.addEventListener("click", closeMessageModal);
+  msgSuccessDoneBtn?.addEventListener("click", closeMessageModal);
+  messageModal?.addEventListener("click", (e) => {
+    if (e.target === messageModal) closeMessageModal();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && messageModal?.classList.contains("open")) {
+      closeMessageModal();
+    }
+  });
+
+  startPhoneOtpBtn?.addEventListener("click", () => {
+    if (msgFormError) msgFormError.hidden = true;
+    const theme = root.getAttribute("data-theme") === "light" ? "light" : "dark";
+    const phone = encodeURIComponent((msgPhonePrefill?.value || "").trim());
+    const origin = encodeURIComponent(window.location.origin);
+    const popupUrl = `${OTP_BRIDGE_URL}?theme=${theme}&origin=${origin}&phone=${phone}`;
+    const w = 450;
+    const h = 610;
+    const left = Math.max(0, Math.round((window.screen.width - w) / 2));
+    const top = Math.max(0, Math.round((window.screen.height - h) / 2));
+    otpPopupRef = window.open(
+      popupUrl,
+      "rkpPhoneOtpWindow",
+      `width=${w},height=${h},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+    if (!otpPopupRef) {
+      if (msgFormError) {
+        msgFormError.textContent = "Popup was blocked by your browser. Please allow popups for this site and click Verify via SMS OTP again.";
+        msgFormError.hidden = false;
+      }
+    }
+  });
+
+  changeVerifiedPhoneBtn?.addEventListener("click", () => {
+    setPhoneVerifiedState("", "");
+    msgPhonePrefill?.focus();
+  });
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== OTP_BRIDGE_ORIGIN) return;
+    const payload = event.data;
+    if (!payload || payload.type !== "RKP_OTP_VERIFIED") return;
+    if (payload.idToken && payload.phoneNumber) {
+      if (msgFormError) msgFormError.hidden = true;
+      setPhoneVerifiedState(String(payload.idToken), String(payload.phoneNumber));
+    }
+  });
+
+  directMessageForm?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    if (!msgFormError || !msgSubmitBtn) return;
+    msgFormError.hidden = true;
+
+    const fullName = (msgFullName?.value || "").trim();
+    const message = (msgBodyText?.value || "").trim();
+
+    if (fullName.length < 2) {
+      msgFormError.textContent = "Please enter your full name.";
+      msgFormError.hidden = false;
+      return;
+    }
+    if (!verifiedOtpToken || !verifiedOtpPhone) {
+      msgFormError.textContent = "Please verify your phone number via SMS OTP first.";
+      msgFormError.hidden = false;
+      return;
+    }
+    if (message.length < 3) {
+      msgFormError.textContent = "Please write a message before sending.";
+      msgFormError.hidden = false;
+      return;
+    }
+
+    msgSubmitBtn.disabled = true;
+    msgSubmitBtn.textContent = "Sending…";
+
+    try {
+      const resp = await fetch(`${REQUEST_API_BASE}/messages/submit`, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          fullName,
+          message,
+          idToken: verifiedOtpToken,
+          website_hp: msgWebsiteHp?.value || "",
+        }),
+      });
+      const data = await resp.json();
+      if (!resp.ok || !data.ok) {
+        if (data.closed) {
+          directMessageForm.hidden = true;
+          if (msgClosedTitle) msgClosedTitle.textContent = "Messaging Currently Closed";
+          if (msgClosedReason) msgClosedReason.textContent = data.error || "Messaging is currently closed.";
+          if (msgClosedState) msgClosedState.hidden = false;
+          return;
+        }
+        throw new Error(data.error || "Could not send message. Please try again.");
+      }
+
+      if (msgSuccessId) msgSuccessId.textContent = data.message.id;
+      if (msgSuccessText) {
+        msgSuccessText.textContent = `Your message has been delivered directly to Rajesh! Your verified phone number (${data.message.phone}) was included so Rajesh can contact you back on this number if needed.`;
+      }
+      directMessageForm.hidden = true;
+      if (msgSuccessView) msgSuccessView.hidden = false;
+      directMessageForm.reset();
+      setPhoneVerifiedState("", "");
+    } catch (err) {
+      msgFormError.textContent = err.message || "Network error while sending message.";
+      msgFormError.hidden = false;
+    } finally {
+      msgSubmitBtn.disabled = !verifiedOtpToken;
+      msgSubmitBtn.textContent = "Send Message";
+    }
+  });
 })();
